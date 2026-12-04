@@ -153,6 +153,7 @@ function CodeEditorView({value,onChange,language='python',filename='student.py',
  const inputs=useRef<string[]>([]),timer=useRef<ReturnType<typeof setTimeout>|null>(null),source=useRef(''),outputCharacters=useRef(0),executionElapsed=useRef(0),executionSegmentStarted=useRef<number|null>(null),outputRef=useRef<HTMLPreElement>(null),inputRef=useRef<HTMLInputElement>(null),qumirCanvas=useRef<HTMLCanvasElement>(null),sourceRef=useRef<HTMLTextAreaElement>(null),highlightRef=useRef<HTMLPreElement>(null),lineNumbersRef=useRef<HTMLPreElement>(null),robotViewRef=useRef<RobotView>(defaultRobotView),robotDrag=useRef<{x:number;y:number}|null>(null),appliedSelectionVersion=useRef(0);
  const syntaxTokens=useMemo(()=>language==='python'||language==='kumir'?tokenizeSource(value,language):[],[value,language]);
  const {activeChannel,ready,register,run:runProgram,stop:stopProgram}=runtime;
+ const runtimeTurtleSource=runtime.turtleSource;
  const sendTurtleEvent=runtime.turtleEvent;
  const sendExecutorEvent=runtime.executorEvent;
  useImperativeHandle(editorHandle,()=>({
@@ -189,7 +190,7 @@ function CodeEditorView({value,onChange,language='python',filename='student.py',
    onActivity?.();
    const viewForRun=replay?robotView:defaultRobotView;
    if(!replay){inputs.current=[];source.current=value;outputCharacters.current=0;executionElapsed.current=0;executionSegmentStarted.current=null;setTurtleEvents([]);setTurtleVisible(false);setQumirVisible(language==='kumir');setQumirHasFrame(false);setRobotEditing(false);setRobotView(defaultRobotView);robotViewRef.current=defaultRobotView;if(qumirCanvas.current){const context=qumirCanvas.current.getContext('2d');context?.clearRect(0,0,qumirCanvas.current.width,qumirCanvas.current.height);}}
-   if(!runProgram(channel,{code:source.current,language,inputs:inputs.current,outputLimit:Math.max(0,100000-outputCharacters.current),turtleSource:runtime.turtleSource,roomId,demo,kumirInput,robotField,robotView:viewForRun}))return;
+   if(!runProgram(channel,{code:source.current,language,inputs:inputs.current,outputLimit:Math.max(0,100000-outputCharacters.current),turtleSource:runtimeTurtleSource,roomId,demo,kumirInput,robotField,robotView:viewForRun}))return;
    setOutput('');setWaiting(false);setRunning(true);setLoading(false);
    if(timer.current)clearTimeout(timer.current);
    timer.current=setTimeout(()=>{stopProgram(channel);setRunning(false);setLoading(false);setOutput(current=>current+'\nСреда не ответила. Проверь подключение и попробуй запустить снова.');},45000);

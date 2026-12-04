@@ -16,7 +16,7 @@ type ApiBody = {
  login?:string;password?:string;name?:string;body?:string;phone?:string;parent_name?:string;parent_phone?:string;goals?:unknown[];
  age?:number;balance?:number;price_per_lesson?:number;rating?:number;position?:number;minutes?:number;answer?:number;amount?:number;credits?:number;
  consent?:boolean;enabled?:boolean;expectedCharged?:boolean;published?:boolean;
- assignmentId?:string;studentId?:string;studentIds?:unknown[];courseId?:string;course_id?:string;
+ assignmentId?:string;studentId?:string;studentIds?:unknown[];courseId?:string;course_id?:string;tutorId?:string;
  title?:string;description?:string;format?:string;content?:string;kind?:string;prompt?:string;feedback?:string;status?:string;
  start?:string;dateOverrides?:Record<string,unknown>;weeklyAvailability?:Record<string,unknown>;days?:unknown[];from?:string;to?:string;timezone?:string;availabilityCalendarIds?:unknown[];
  options?:unknown[];topicIds?:unknown[];topicId?:string;topic_id?:string;parentTopicId?:string;parent_topic_id?:string;github_url?:string;lesson_id?:string;student_id?:string;
