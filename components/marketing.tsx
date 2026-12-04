@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element -- tutor portraits come from moderator-approved profiles. */
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, Check, GraduationCap, Search, Video, X } from 'lucide-react';
 import { api, ThemeToggle } from './site-ui';
 
@@ -111,7 +112,7 @@ export default function Marketing({
             <p className="tp-hero-lead">Разные предметы, разные подходы. Выберите преподавателя, договоритесь о занятии и учитесь онлайн в одном пространстве.</p>
             <div className="tp-hero-actions">
               <button type="button" className="tp-button tp-button-primary" onClick={jumpToCatalog}>Найти репетитора <ArrowRight size={17} /></button>
-              <a className="tp-text-link" href="/?register=tutor">Я репетитор <ArrowUpRight size={15} /></a>
+              <Link className="tp-text-link" href="/?register=tutor">Я репетитор <ArrowUpRight size={15} /></Link>
             </div>
             <div className="tp-hero-note"><Check size={15} /><span>Видеовстреча, общая доска и материалы для урока</span></div>
           </div>
@@ -207,7 +208,7 @@ export default function Marketing({
         <section className="tp-for-tutors tp-container" id="for-tutors">
           <div className="tp-tutor-callout-art" aria-hidden="true"><span className="tp-book-line" /><span className="tp-book-line" /><span className="tp-book-line" /><span className="tp-book-marker" /></div>
           <div><span className="tp-kicker"><span className="tp-kicker-mark tp-kicker-mark-coral" /> Для репетиторов</span><h2>Ведите занятия и учеников в одном месте</h2><p>Создайте анкету, добавьте учеников и планируйте уроки. Публичный профиль появится в каталоге после проверки.</p></div>
-          <a className="tp-button tp-button-paper" href="/?register=tutor">Зарегистрироваться <ArrowRight size={17} /></a>
+          <Link className="tp-button tp-button-paper" href="/?register=tutor">Зарегистрироваться <ArrowRight size={17} /></Link>
         </section>
       </main>
 
